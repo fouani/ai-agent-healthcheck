@@ -44,7 +44,7 @@ def inspect_gpus() -> list[dict[str, Any]]:
             text=True,
             errors="replace",
             env={key: value for key, value in os.environ.items()
-                 if key.upper() in {"SYSTEMROOT", "WINDIR", "SYSTEMDRIVE", "PATH", "PATHEXT",
+                 if key.upper() in {"SYSTEMROOT", "WINDIR", "SYSTEMDRIVE", "PATH", "PATHEXT", "PROGRAMFILES",
                                     "TEMP", "TMP", "TMPDIR", "LANG", "LC_ALL", "LC_CTYPE"}},
             timeout=30,
         )

@@ -135,7 +135,7 @@ class RC5(unittest.TestCase):
 
     def test_gpu_minimal_environment_and_resolved_path(self):
         with patch.dict(os.environ, {"PATH": "fixture-path", "SYSTEMROOT": "fixture-system",
-                                    "AAHC_NVIDIA_NIM_API_KEY": "fixture-secret",
+                                    "PROGRAMFILES": "fixture-program-files", "AAHC_NVIDIA_NIM_API_KEY": "fixture-secret",
                                     "OPENAI_API_KEY": "fixture-secret-2", "OTHER_SECRET": "fixture-secret-3",
                                     "LD_PRELOAD": "fixture-injection"}, clear=True), \
              patch("ai_agent_healthcheck.gpu.shutil.which", return_value="relative/nvidia-smi"), \
@@ -144,5 +144,5 @@ class RC5(unittest.TestCase):
             run.return_value.stdout = "0,fixture GPU,1,100,10,90,40,fixture driver"
             self.assertEqual(len(inspect_gpus()), 1)
             self.assertEqual(run.call_args.args[0][0], os.path.abspath("relative/nvidia-smi"))
-            self.assertEqual(run.call_args.kwargs["env"], {"PATH": "fixture-path", "SYSTEMROOT": "fixture-system"})
+            self.assertEqual(run.call_args.kwargs["env"], {"PATH": "fixture-path", "SYSTEMROOT": "fixture-system", "PROGRAMFILES": "fixture-program-files"})
             self.assertEqual(run.call_args.kwargs["errors"], "replace")
