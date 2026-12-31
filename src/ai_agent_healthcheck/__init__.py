@@ -5,7 +5,7 @@ from .config import HealthcheckConfig
 from .retry import BackoffScheduler, RetryPolicy
 from .security import redact_text, redact_dict, redact_configured_credentials, validate_endpoint_structure
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "DiagnosticResult",

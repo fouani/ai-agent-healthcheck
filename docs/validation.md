@@ -22,3 +22,11 @@ not an external professional security certification.
 - GitHub CI is configured; its hosted results are not claimed before it runs.
 
 Run from the repository root: `python tools/run_offline_tests.py`.
+
+## v0.1.1 Windows GPU correction
+
+Live testing confirmed detection of two NVIDIA RTX 3070 GPUs
+after allowing PROGRAMFILES in the restricted subprocess
+environment. GPU-disabled mode and 134 offline tests passed.
+Other physical GPUs and live inference providers remain
+unverified by this test.

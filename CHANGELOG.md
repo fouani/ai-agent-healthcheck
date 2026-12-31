@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 - Windows GPU compatibility fix
+
+- Restore NVIDIA GPU detection on affected Windows systems.
+- Preserve the restricted subprocess environment.
+- Regression coverage for PROGRAMFILES and credential isolation.
+- Fixes GitHub issue #3.
+
 ## 0.1.0 — Initial release
 
 - Portable Python 3.11+ diagnostic CLI with no third-party runtime dependencies.

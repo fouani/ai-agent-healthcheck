@@ -1,7 +1,7 @@
 # AI Agent Healthcheck
 
 Portable Python 3.11+ diagnostics for local and cloud AI inference. Version
-0.1.0 — initial release, licensed under MIT. [العربية](README.ar.md)
+0.1.1, licensed under MIT. [العربية](README.ar.md)
 
 ## Start without installation (Windows PowerShell)
 
