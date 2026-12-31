@@ -1,0 +1,176 @@
+{
+  "diagnostic_summary": {
+    "runs_at_utc": "2026-12-31T14:39:05.596670+00:00",
+    "mode": "OFFLINE",
+    "provider_count": 6,
+    "overall_status": "skipped",
+    "providers": [
+      {
+        "provider": "NVIDIA NIM",
+        "endpoint": "",
+        "overall_status": "skipped",
+        "result_count": 1,
+        "results": [
+          {
+            "provider": "NVIDIA NIM",
+            "endpoint": "",
+            "check_name": "connectivity",
+            "status": "skipped",
+            "latency_ms": null,
+            "http_status": null,
+            "model": null,
+            "message": "Endpoint not configured or blocked by connectivity mode.",
+            "details": {},
+            "timestamp_utc": "2026-12-31T14:39:05.603546+00:00",
+            "retry_count": 0,
+            "retry_after_seconds": null,
+            "error_classification": null
+          }
+        ]
+      },
+      {
+        "provider": "OpenAI-Compatible",
+        "endpoint": "",
+        "overall_status": "skipped",
+        "result_count": 1,
+        "results": [
+          {
+            "provider": "OpenAI-Compatible",
+            "endpoint": "",
+            "check_name": "connectivity",
+            "status": "skipped",
+            "latency_ms": null,
+            "http_status": null,
+            "model": null,
+            "message": "Endpoint not configured or blocked by connectivity mode.",
+            "details": {},
+            "timestamp_utc": "2026-12-31T14:39:05.603575+00:00",
+            "retry_count": 0,
+            "retry_after_seconds": null,
+            "error_classification": null
+          }
+        ]
+      },
+      {
+        "provider": "llama.cpp",
+        "endpoint": "",
+        "overall_status": "skipped",
+        "result_count": 1,
+        "results": [
+          {
+            "provider": "llama.cpp",
+            "endpoint": "",
+            "check_name": "connectivity",
+            "status": "skipped",
+            "latency_ms": null,
+            "http_status": null,
+            "model": null,
+            "message": "Endpoint not configured or blocked by connectivity mode.",
+            "details": {},
+            "timestamp_utc": "2026-12-31T14:39:05.603586+00:00",
+            "retry_count": 0,
+            "retry_after_seconds": null,
+            "error_classification": null
+          }
+        ]
+      },
+      {
+        "provider": "Ollama",
+        "endpoint": "",
+        "overall_status": "skipped",
+        "result_count": 1,
+        "results": [
+          {
+            "provider": "Ollama",
+            "endpoint": "",
+            "check_name": "connectivity",
+            "status": "skipped",
+            "latency_ms": null,
+            "http_status": null,
+            "model": null,
+            "message": "Endpoint not configured or blocked by connectivity mode.",
+            "details": {},
+            "timestamp_utc": "2026-12-31T14:39:05.603596+00:00",
+            "retry_count": 0,
+            "retry_after_seconds": null,
+            "error_classification": null
+          }
+        ]
+      },
+      {
+        "provider": "Hermes Agent",
+        "endpoint": "",
+        "overall_status": "skipped",
+        "result_count": 1,
+        "results": [
+          {
+            "provider": "Hermes Agent",
+            "endpoint": "",
+            "check_name": "connectivity",
+            "status": "skipped",
+            "latency_ms": null,
+            "http_status": null,
+            "model": null,
+            "message": "Endpoint not configured or blocked by connectivity mode.",
+            "details": {},
+            "timestamp_utc": "2026-12-31T14:39:05.603603+00:00",
+            "retry_count": 0,
+            "retry_after_seconds": null,
+            "error_classification": null
+          }
+        ]
+      },
+      {
+        "provider": "OpenUltron",
+        "endpoint": "",
+        "overall_status": "skipped",
+        "result_count": 1,
+        "results": [
+          {
+            "provider": "OpenUltron",
+            "endpoint": "",
+            "check_name": "connectivity",
+            "status": "skipped",
+            "latency_ms": null,
+            "http_status": null,
+            "model": null,
+            "message": "Endpoint not configured or blocked by connectivity mode.",
+            "details": {},
+            "timestamp_utc": "2026-12-31T14:39:05.603611+00:00",
+            "retry_count": 0,
+            "retry_after_seconds": null,
+            "error_classification": null
+          }
+        ]
+      }
+    ],
+    "gpu": [],
+    "benchmarks": []
+  },
+  "configuration": {
+    "mode": "OFFLINE",
+    "nvidia_nim_endpoint": null,
+    "nvidia_nim_api_key": null,
+    "nvidia_nim_model": "healthcheck",
+    "openai_compat_endpoint": null,
+    "openai_compat_api_key": null,
+    "openai_compat_model": "healthcheck",
+    "llamacpp_endpoint": null,
+    "llamacpp_model": "healthcheck",
+    "ollama_endpoint": null,
+    "ollama_model": "healthcheck",
+    "hermes_endpoint": null,
+    "hermes_model": "healthcheck",
+    "openultron_endpoint": null,
+    "openultron_model": "healthcheck",
+    "request_timeout_seconds": 30.0,
+    "max_retries": 3,
+    "base_backoff_seconds": 1.0,
+    "max_backoff_seconds": 30.0,
+    "enable_gpu": false,
+    "enable_benchmarks": false,
+    "benchmark_request_budget": 5,
+    "benchmark_wait_budget_seconds": 300.0,
+    "synthetic_prompt": "Healthcheck synthetic diagnostic probe."
+  }
+}

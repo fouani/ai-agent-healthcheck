@@ -1,0 +1,70 @@
+# AI Agent Healthcheck — git ignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.env
+.venv/*
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+test_reports/
+
+# IDE / editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build / dist
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Logs / reports (may contain diagnostics — keep out of git)
+*.log
+reports/
+*.json
+*.csv
+
+# Secrets — never commit
+*.key
+*.secret
+credentials.json
+
+# OS
+Thumbs.db
+
+!examples/example_report.json
+!examples/example_report.csv
+.env.*
+*.db
+*.sqlite*
+*.zip
+
+# Keep local credential files and development records private
+*.pem
+*.pfx
+*.p12
+*.env
+!examples/example_config.env
+BUILD_BRIEF.md
+ACCEPTANCE.md
+HANDOVER.md
+DEVELOPMENT_STATUS.md
+evidence/

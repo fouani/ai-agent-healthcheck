@@ -1,0 +1,7 @@
+provider,endpoint,check_name,status,http_status,latency_ms,model,retry_count,retry_after_seconds,error_classification,message,timestamp_utc
+NVIDIA NIM,,connectivity,skipped,,,,0,,,Endpoint not configured or blocked by connectivity mode.,2026-12-31T14:39:05.603546+00:00
+OpenAI-Compatible,,connectivity,skipped,,,,0,,,Endpoint not configured or blocked by connectivity mode.,2026-12-31T14:39:05.603575+00:00
+llama.cpp,,connectivity,skipped,,,,0,,,Endpoint not configured or blocked by connectivity mode.,2026-12-31T14:39:05.603586+00:00
+Ollama,,connectivity,skipped,,,,0,,,Endpoint not configured or blocked by connectivity mode.,2026-12-31T14:39:05.603596+00:00
+Hermes Agent,,connectivity,skipped,,,,0,,,Endpoint not configured or blocked by connectivity mode.,2026-12-31T14:39:05.603603+00:00
+OpenUltron,,connectivity,skipped,,,,0,,,Endpoint not configured or blocked by connectivity mode.,2026-12-31T14:39:05.603611+00:00
