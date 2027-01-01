@@ -17,6 +17,51 @@ python tools/run_offline_tests.py
 على لينكس يمكن ضبط `PYTHONPATH` بالأمر
 `export PYTHONPATH="$PWD/src" AAHC_ENABLE_GPU=0`. لا توجد تبعيات خارجية للتشغيل.
 
+## نتيجة التشغيل دون اتصال
+
+عند عدم ضبط إعدادات المزوّدين وتعطيل فحص بطاقة الرسوميات، تعرض الأداة في الإصدار 0.1.1:
+
+```text
+Connectivity mode: OFFLINE
+Overall status: SKIPPED
+Providers: 6
+```
+
+تُتخطّى فحوص الاتصال الستة للمزوّدين (`SKIPPED`) لأن نقاط الاتصال غير مضبوطة،
+ولأن وضع OFFLINE يمنع طلبات HTTP حتى عند ضبطها. رمز الخروج `0` يعني عدم وجود
+تحذيرات أو إخفاقات، **ولا يعني** أنه تم التحقق من عمل أي مزوّد. يشير الرمز `1`
+إلى تحذير أو إخفاق في الفحوص أو اختبارات الأداء، والرمز `2` إلى إعدادات أو وسائط
+غير صالحة أو تعذّر كتابة التقرير.
+
+لتجربة تنسيقي التقرير دون الاتصال بأي مزوّد، أبقِ إعدادات البيئة أعلاه مع عدم
+ضبط نقاط اتصال أو مفاتيح للمزوّدين. أنشئ مجلد التقارير أولاً. في PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force reports | Out-Null
+python -m ai_agent_healthcheck.cli --mode OFFLINE --json reports/offline.json --csv reports/offline.csv
+$LASTEXITCODE
+```
+
+في طرفية لينكس:
+
+```sh
+mkdir -p reports
+python -m ai_agent_healthcheck.cli --mode OFFLINE --json reports/offline.json --csv reports/offline.csv
+echo $?
+```
+
+رمز الخروج المتوقع هو `0`. في ملف JSON، تكون قيمة
+`diagnostic_summary.overall_status` هي `skipped` وقيمة
+`diagnostic_summary.provider_count` هي `6`، وتتضمن قائمة `results` لكل مزوّد
+في `diagnostic_summary.providers` فحص اتصال واحداً تم تخطّيه. يحتوي ملف CSV
+على ستة صفوف بيانات بالإضافة إلى صف العناوين، وقيمة `status` فيها جميعاً
+`skipped`. احتفظ بالتقارير بصورة خاصة حتى عند إخفاء المفاتيح.
+راجع [مثال JSON](examples/example_report.json) و[مثال CSV](examples/example_report.csv)
+و[تنسيقات التقارير](docs/reports.md).
+
+تم التحقق من مثال التشغيل دون اتصال وتنسيقي التقرير على Debian Linux 13
+باستخدام Python 3.12.16 و3.13.5 والإصدار 0.1.1، دون استخدام مزوّدين حقيقيين أو بطاقة رسوميات.
+
 ## الوظائف
 
 - فحص NVIDIA NIM وواجهات OpenAI المتوافقة وllama.cpp وOllama.
