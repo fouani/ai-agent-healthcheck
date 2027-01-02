@@ -18,6 +18,50 @@ Linux: use `export PYTHONPATH="$PWD/src" AAHC_ENABLE_GPU=0` and the same Python
 commands. No runtime third-party dependencies. Optional package install:
 `python -m pip install -e .` (may download build tooling).
 
+## What the offline run shows
+
+With no provider settings and GPU inspection disabled, the v0.1.1 CLI reports:
+
+```text
+Connectivity mode: OFFLINE
+Overall status: SKIPPED
+Providers: 6
+```
+
+All six provider connectivity checks are `SKIPPED`: no endpoint is configured,
+and OFFLINE blocks HTTP requests even if one is configured. Exit code `0` means
+there were no warnings or failures; it does **not** mean any provider was
+verified. Exit code `1` means a diagnostic or benchmark warned or failed;
+`2` means invalid configuration/arguments or a report-write failure.
+
+To try both report formats without contacting any provider, keep the environment
+above, with no provider endpoints or keys configured. Create the destination
+folder first. In PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force reports | Out-Null
+python -m ai_agent_healthcheck.cli --mode OFFLINE --json reports/offline.json --csv reports/offline.csv
+$LASTEXITCODE
+```
+
+In a Linux shell:
+
+```sh
+mkdir -p reports
+python -m ai_agent_healthcheck.cli --mode OFFLINE --json reports/offline.json --csv reports/offline.csv
+echo $?
+```
+
+Expect exit code `0`. In JSON, `diagnostic_summary.overall_status` is `skipped`,
+`diagnostic_summary.provider_count` is `6`, and each entry in
+`diagnostic_summary.providers` has one skipped connectivity check in `results`. The CSV has six data rows (plus its header), all with
+`status` set to `skipped`. Keep reports private even when keys are redacted.
+See the bundled [JSON example](examples/example_report.json),
+[CSV example](examples/example_report.csv) and [report formats](docs/reports.md).
+
+The offline example and both report formats were verified on Debian Linux 13
+with Python 3.12.16 and 3.13.5 at v0.1.1; no live providers or GPU were used.
+
 ## Use NVIDIA NIM (explicit online request)
 
 In a fresh PowerShell terminal in the extracted directory:
